@@ -1,0 +1,152 @@
+[
+  {
+    "species": "CO",
+    "formula": "CO",
+    "display_name": "Carbon monoxide",
+    "aliases": ["carbon_monoxide", "carbon monoxide"]
+  },
+  {
+    "species": "CO2",
+    "formula": "CO2",
+    "display_name": "Carbon dioxide",
+    "aliases": ["carbon_dioxide", "carbon dioxide"]
+  },
+  {
+    "species": "H2",
+    "formula": "H2",
+    "display_name": "Hydrogen",
+    "aliases": ["hydrogen"]
+  },
+  {
+    "species": "H2O",
+    "formula": "H2O",
+    "display_name": "Water",
+    "aliases": ["water", "H2O(g)"]
+  },
+  {
+    "species": "N2",
+    "formula": "N2",
+    "display_name": "Nitrogen",
+    "aliases": ["nitrogen"]
+  },
+  {
+    "species": "NH3",
+    "formula": "NH3",
+    "display_name": "Ammonia",
+    "aliases": ["ammonia"]
+  },
+  {
+    "species": "O2",
+    "formula": "O2",
+    "display_name": "Oxygen",
+    "aliases": ["oxygen"]
+  },
+  {
+    "species": "CH4",
+    "formula": "CH4",
+    "display_name": "Methane",
+    "aliases": ["methane"]
+  },
+  {
+    "species": "C2H5OH",
+    "formula": "C2H6O",
+    "display_name": "Ethanol",
+    "aliases": ["ethyl alcohol"]
+  },
+  {
+    "species": "H2S",
+    "formula": "H2S",
+    "display_name": "Hydrogen sulfide",
+    "aliases": ["hydrogen_sulfide"]
+  },
+  {
+    "species": "SO2",
+    "formula": "SO2",
+    "display_name": "Sulfur dioxide",
+    "aliases": ["sulfur_dioxide"]
+  },
+  {
+    "species": "NO",
+    "formula": "NO",
+    "display_name": "Nitric oxide",
+    "aliases": ["nitric_oxide"]
+  },
+  {
+    "species": "NO2",
+    "formula": "NO2",
+    "display_name": "Nitrogen dioxide",
+    "aliases": ["nitrogen_dioxide"]
+  },
+  {
+    "species": "C3H6",
+    "formula": "C3H6",
+    "display_name": "Propene",
+    "aliases": ["propylene", "propene"]
+  },
+  {
+    "species": "C2H4",
+    "formula": "C2H4",
+    "display_name": "Ethylene"
+  },
+  {
+    "species": "C2H6",
+    "formula": "C2H6",
+    "display_name": "Ethane"
+  },
+  {
+    "species": "C3H8",
+    "formula": "C3H8",
+    "display_name": "Propane"
+  },
+  {
+    "species": "CH3OH",
+    "formula": "CH4O",
+    "display_name": "Methyl Alcohol",
+    "aliases": ["methanol", "methyl alcohol"]
+  },
+  {
+    "species": "HCl",
+    "formula": "HCl",
+    "display_name": "Hydrogen chloride"
+  },
+  {
+    "species": "Cl2",
+    "formula": "Cl2",
+    "display_name": "Chlorine"
+  },
+  {
+    "species": "Ar",
+    "formula": "Ar",
+    "display_name": "Argon"
+  },
+  {
+    "species": "He",
+    "formula": "He",
+    "display_name": "Helium"
+  },
+  {
+    "species": "Ne",
+    "formula": "Ne",
+    "display_name": "Neon"
+  },
+  {
+    "species": "Kr",
+    "formula": "Kr",
+    "display_name": "Krypton"
+  },
+  {
+    "species": "Xe",
+    "formula": "Xe",
+    "display_name": "Xenon"
+  },
+  {
+    "species": "N2O",
+    "formula": "N2O",
+    "display_name": "Nitrous oxide"
+  },
+  {
+    "species": "SO3",
+    "formula": "SO3",
+    "display_name": "Sulfur trioxide"
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "$id": "https://hetkin.dev/schemas/runtime-v0.2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "conditions": {
+      "additionalProperties": false,
+      "properties": {
+        "gas_mole_fractions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "ph": {
+          "type": "number"
+        },
+        "potential_v": {
+          "type": "number"
+        },
+        "species_activities": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "temperature_k": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "total_pressure_bar": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": false,
+      "properties": {
+        "output_format": {
+          "enum": [
+            "json",
+            "yaml"
+          ]
+        },
+        "write_artifacts": {
+          "type": "boolean"
+        },
+        "write_canonical_output": {
+          "type": "boolean"
+        },
+        "write_summary": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sample_steps": {
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "solver": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "enum": [
+            "meanfield",
+            "lattice_kmc"
+          ]
+        },
+        "lattice": {
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "enum": [
+                "python_baseline",
+                "numba"
+              ]
+            },
+            "max_events": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "random_seed": {
+              "type": "integer"
+            },
+            "sampling_interval": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "warmup_events": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "meanfield": {
+          "additionalProperties": false,
+          "properties": {
+            "max_newton_iterations": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "solver_method": {
+              "enum": [
+                "auto",
+                "newton",
+                "log_newton",
+                "numbers_squared",
+                "numbers_exponential"
+              ]
+            },
+            "steady_state_tolerance": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "transient_end_time_s": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "transient_time_points": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "mode": {
+          "enum": [
+            "steady_state",
+            "transient",
+            "reactor_profile",
+            "polarization",
+            "trajectory",
+            "kmc_steady_state"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "title": "HetKin runtime overrides v0.2",
+  "type": "object"
+}

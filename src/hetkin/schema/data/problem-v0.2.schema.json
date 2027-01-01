@@ -1,0 +1,2280 @@
+{
+  "$defs": {
+    "ClusterTermDef": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 3,
+                "minItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "energy_ev": {
+          "type": "number"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "multiplicity": {
+          "type": "integer"
+        },
+        "neighbor_shell": {
+          "type": "integer"
+        },
+        "site_types": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "species": {
+          "items": {
+            "type": "string"
+          },
+          "minLength": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "species"
+      ],
+      "type": "object"
+    },
+    "ConditionSet": {
+      "additionalProperties": false,
+      "properties": {
+        "gas_mole_fractions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "ph": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "potential_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "species_activities": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "temperature_k": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "total_pressure_bar": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "temperature_k"
+      ],
+      "type": "object"
+    },
+    "DescriptorBatchDef": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "point": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "runtime_projection": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_species": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "DoubleLayerCorrection": {
+      "additionalProperties": false,
+      "properties": {
+        "dipole_debye": {
+          "type": "number"
+        },
+        "double_layer_thickness_angstrom": {
+          "type": "number"
+        },
+        "polarizability_debye_per_v": {
+          "type": "number"
+        },
+        "pzc_v": {
+          "type": "number"
+        },
+        "species": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "species"
+      ],
+      "type": "object"
+    },
+    "ElectrochemAdjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "double_layer_thickness_angstrom": {
+          "type": "number"
+        },
+        "electrons_transferred": {
+          "type": "integer"
+        },
+        "kinetics_model": {
+          "enum": [
+            "butler_volmer",
+            "marcus",
+            "marcus_hush_chidsey"
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "protons_transferred": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pzc_v": {
+          "type": "number"
+        },
+        "reaction": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "reorganization_energy_ev": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "symmetry_factor": {
+          "type": "number"
+        },
+        "transition_state_dipole_debye": {
+          "type": "number"
+        },
+        "transition_state_polarizability_debye_per_v": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "reaction",
+        "electrons_transferred"
+      ],
+      "type": "object"
+    },
+    "ExperimentGrid": {
+      "additionalProperties": false,
+      "properties": {
+        "base_conditions": {
+          "$ref": "#/$defs/ConditionSet"
+        },
+        "sweeps": {
+          "items": {
+            "$ref": "#/$defs/SweepAxis"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "base_conditions",
+        "sweeps"
+      ],
+      "type": "object"
+    },
+    "ExplicitNeighborDef": {
+      "additionalProperties": false,
+      "properties": {
+        "cell_offset": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "left_site": {
+          "type": "string"
+        },
+        "right_site": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "left_site",
+        "right_site",
+        "cell_offset"
+      ],
+      "type": "object"
+    },
+    "FlowDevice": {
+      "additionalProperties": false,
+      "properties": {
+        "device_type": {
+          "enum": [
+            "reservoir",
+            "mass_flow_controller",
+            "valve",
+            "wall"
+          ],
+          "type": "string"
+        },
+        "downstream": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heat_transfer_area_m2": {
+          "type": "number"
+        },
+        "heat_transfer_coefficient_w_m2_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "mass_flow_rate_mol_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mole_fractions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "split_fraction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_flow_rate_mol_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upstream": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valve_conductance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wall_temperature_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "device_type"
+      ],
+      "type": "object"
+    },
+    "HBondCorrection": {
+      "additionalProperties": false,
+      "properties": {
+        "correction_ev": {
+          "type": "number"
+        },
+        "species": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "species"
+      ],
+      "type": "object"
+    },
+    "InitialState": {
+      "additionalProperties": false,
+      "properties": {
+        "lattice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LatticeStateInit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "meanfield": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeanfieldStateInit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "KMCSteadyStateOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "max_total_events": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "min_warmup_events": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_windows": {
+          "minimum": 2,
+          "multipleOf": 2,
+          "type": "integer"
+        },
+        "production_events": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "production_samples": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "tolerance": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "window_events": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "KmcAccelerationDef": {
+      "additionalProperties": false,
+      "properties": {
+        "detection_window": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "equilibration_threshold": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_rescale_factor": {
+          "exclusiveMinimum": 0,
+          "minimum": 1,
+          "type": "number"
+        },
+        "min_events_per_step": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "strategy": {
+          "enum": [
+            "none",
+            "superbasin",
+            "rate_rescaling",
+            "tau_leaping"
+          ],
+          "type": "string"
+        },
+        "tau_epsilon": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "LatticeModelDef": {
+      "additionalProperties": false,
+      "properties": {
+        "cell_vectors": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cluster_terms": {
+          "items": {
+            "$ref": "#/$defs/ClusterTermDef"
+          },
+          "type": "array"
+        },
+        "explicit_neighbors": {
+          "items": {
+            "$ref": "#/$defs/ExplicitNeighborDef"
+          },
+          "type": "array"
+        },
+        "lattice_constant_ang": {
+          "type": "number"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "nanoparticle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NanoparticleModelDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "neighbor_cutoff_ang": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pair_interactions": {
+          "items": {
+            "$ref": "#/$defs/PairInteractionDef"
+          },
+          "type": "array"
+        },
+        "site_types": {
+          "items": {
+            "$ref": "#/$defs/LatticeSiteTypeDef"
+          },
+          "type": "array"
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LatticeNumerics": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "enum": [
+            "python_baseline",
+            "numba"
+          ]
+        },
+        "max_events": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "random_seed": {
+          "type": "integer"
+        },
+        "sampling_interval": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "warmup_events": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_events",
+        "random_seed"
+      ],
+      "type": "object"
+    },
+    "LatticeSiteTypeDef": {
+      "additionalProperties": false,
+      "properties": {
+        "fractional_coords": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "fractional_coords"
+      ],
+      "type": "object"
+    },
+    "LatticeStateInit": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "occupancy_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "site_species": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "type": "object"
+    },
+    "MeanfieldNumerics": {
+      "additionalProperties": false,
+      "properties": {
+        "max_newton_iterations": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "solver_method": {
+          "enum": [
+            "auto",
+            "newton",
+            "log_newton",
+            "numbers_squared",
+            "numbers_exponential"
+          ]
+        },
+        "steady_state_tolerance": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "transient_end_time_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "exclusiveMinimum": 0
+        },
+        "transient_time_points": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "MeanfieldStateInit": {
+      "additionalProperties": false,
+      "properties": {
+        "gas_partial_pressures_bar": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "surface_coverages": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "MechanismDef": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/ReactionDef"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sites": {
+          "items": {
+            "$ref": "#/$defs/SiteDef"
+          },
+          "type": "array"
+        },
+        "species": {
+          "items": {
+            "$ref": "#/$defs/SpeciesDef"
+          },
+          "minItems": 1,
+          "minLength": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "species",
+        "reactions"
+      ],
+      "type": "object"
+    },
+    "NanoparticleModelDef": {
+      "additionalProperties": false,
+      "properties": {
+        "bond_length_ang": {
+          "type": "number"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "n_shells": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "neighbor_cutoff_ang": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positions": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 3,
+                "minItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "site_type_labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OutputRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "include_metadata": {
+          "type": "boolean"
+        },
+        "observables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "trajectory_stride": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "PairInteractionDef": {
+      "additionalProperties": false,
+      "properties": {
+        "energy_ev": {
+          "type": "number"
+        },
+        "left_species": {
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "right_species": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "left_species",
+        "right_species",
+        "energy_ev"
+      ],
+      "type": "object"
+    },
+    "ParameterSet": {
+      "additionalProperties": false,
+      "properties": {
+        "double_layer": {
+          "items": {
+            "$ref": "#/$defs/DoubleLayerCorrection"
+          },
+          "type": "array"
+        },
+        "electrochem": {
+          "items": {
+            "$ref": "#/$defs/ElectrochemAdjustment"
+          },
+          "type": "array"
+        },
+        "hbond_corrections": {
+          "items": {
+            "$ref": "#/$defs/HBondCorrection"
+          },
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "reaction_kinetics": {
+          "items": {
+            "$ref": "#/$defs/ReactionKinetics"
+          },
+          "type": "array"
+        },
+        "species_thermo": {
+          "items": {
+            "$ref": "#/$defs/SpeciesThermo"
+          },
+          "type": "array"
+        },
+        "transition_state_scaling": {
+          "items": {
+            "$ref": "#/$defs/TransitionStateScaling"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "PolarizationSweepDef": {
+      "additionalProperties": false,
+      "properties": {
+        "equilibrium_potential": {
+          "type": "number"
+        },
+        "eta_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eta_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "n_electrons": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "n_points": {
+          "type": "integer"
+        },
+        "site_density_per_cm2": {
+          "type": "number"
+        },
+        "u_max": {
+          "type": "number"
+        },
+        "u_min": {
+          "type": "number"
+        },
+        "uncompensated_resistance_ohm_m2": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "u_min",
+        "u_max",
+        "site_density_per_cm2"
+      ],
+      "type": "object"
+    },
+    "ProblemDefinition": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "mode": {
+                    "const": "polarization"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "polarization": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "polarization"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "family": {
+                    "const": "lattice_kmc"
+                  }
+                },
+                "required": [
+                  "family"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lattice": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "solver": {
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "trajectory",
+                      "kmc_steady_state"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "lattice"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "mode": {
+                    "const": "kmc_steady_state"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "kmc_steady_state": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "required": [
+                  "kmc_steady_state"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "acceleration": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "required": [
+                  "acceleration"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "family": {
+                    "const": "lattice_kmc"
+                  },
+                  "mode": {
+                    "const": "trajectory"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "solver": {
+                "properties": {
+                  "mode": {
+                    "const": "reactor_profile"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "reactor": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "required": [
+                  "reactor"
+                ]
+              },
+              {
+                "properties": {
+                  "reactor_network": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "required": [
+                  "reactor_network"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "chemistry": {
+          "$ref": "#/$defs/MechanismDef"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConditionSet"
+            },
+            {
+              "$ref": "#/$defs/ExperimentGrid"
+            }
+          ]
+        },
+        "descriptor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DescriptorBatchDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "initial_state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InitialState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lattice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LatticeModelDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "outputs": {
+          "$ref": "#/$defs/OutputRequest"
+        },
+        "physics_policy": {
+          "enum": [
+            "strict",
+            "warn",
+            "permissive"
+          ],
+          "type": "string"
+        },
+        "polarization": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolarizationSweepDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reactor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReactorContractDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reactor_network": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReactorNetworkDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "const": "0.2",
+          "type": "string"
+        },
+        "solver": {
+          "$ref": "#/$defs/SolverRequest"
+        },
+        "thermo": {
+          "$ref": "#/$defs/ParameterSet"
+        }
+      },
+      "required": [
+        "name",
+        "chemistry",
+        "thermo",
+        "conditions",
+        "solver",
+        "schema_version"
+      ],
+      "type": "object"
+    },
+    "ReactionDef": {
+      "additionalProperties": false,
+      "properties": {
+        "event_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReactionPatternDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/StoichTerm"
+          },
+          "type": "array"
+        },
+        "reactants": {
+          "items": {
+            "$ref": "#/$defs/StoichTerm"
+          },
+          "type": "array"
+        },
+        "reversible": {
+          "type": "boolean"
+        },
+        "site_types": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "reactants",
+        "products"
+      ],
+      "type": "object"
+    },
+    "ReactionKinetics": {
+      "additionalProperties": false,
+      "properties": {
+        "barrier_ev": {
+          "type": "number"
+        },
+        "barrier_floor_policy": {
+          "type": "string"
+        },
+        "blowers_masel_bond_energy_ev": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_alpha": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "coverage_barrier_ev": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "coverage_exponent": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "desorption_symmetry_number": {
+          "type": "number"
+        },
+        "desorption_theta_rot_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "forward_orders": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "mass_amu": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "model": {
+          "type": "string"
+        },
+        "motz_wise": {
+          "type": "boolean"
+        },
+        "prefactor": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "rate_family": {
+          "type": "string"
+        },
+        "reaction": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reverse_barrier_ev": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reverse_prefactor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "exclusiveMinimum": 0
+        },
+        "site_density_mol_m2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sticking_coefficient": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_exponent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "reaction",
+        "barrier_ev"
+      ],
+      "type": "object"
+    },
+    "ReactionPatternDef": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/ReactionPatternEdgeDef"
+          },
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/ReactionPatternNodeDef"
+          },
+          "type": "array"
+        },
+        "product_species": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "type": "object"
+    },
+    "ReactionPatternEdgeDef": {
+      "additionalProperties": false,
+      "properties": {
+        "neighbor_shell": {
+          "type": "integer"
+        },
+        "node_a": {
+          "type": "integer"
+        },
+        "node_b": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "node_a",
+        "node_b"
+      ],
+      "type": "object"
+    },
+    "ReactionPatternNodeDef": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "role": {
+          "type": "string"
+        },
+        "site_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "species": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "species"
+      ],
+      "type": "object"
+    },
+    "ReactorContractDef": {
+      "additionalProperties": false,
+      "properties": {
+        "executable": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "gas_state": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "geometry": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "reactor_mode": {
+          "type": "string"
+        },
+        "reactor_type": {
+          "type": "string"
+        },
+        "surface_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "surface_phase_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tpd": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "transient": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transport": {
+          "additionalProperties": {},
+          "type": "object"
+        }
+      },
+      "required": [
+        "reactor_type",
+        "reactor_mode"
+      ],
+      "type": "object"
+    },
+    "ReactorEnergyOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "energy_balance": {
+          "type": "boolean"
+        },
+        "heat_transfer_coefficient": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inlet_temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "radiation_emissivity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "radiation_view_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wall_temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ReactorNetworkDef": {
+      "additionalProperties": false,
+      "properties": {
+        "atol": {
+          "type": "number"
+        },
+        "devices": {
+          "items": {
+            "$ref": "#/$defs/FlowDevice"
+          },
+          "type": "array"
+        },
+        "final_time_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/ReactorNode"
+          },
+          "type": "array"
+        },
+        "rtol": {
+          "type": "number"
+        },
+        "time_points": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "ReactorNode": {
+      "additionalProperties": false,
+      "properties": {
+        "energy_enabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "initial_gas_moles": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "initial_surface_coverages": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "length_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "node_type": {
+          "enum": [
+            "cstr",
+            "pfr",
+            "batch"
+          ],
+          "type": "string"
+        },
+        "pfr_segments": {
+          "type": "integer"
+        },
+        "reaction_enthalpies_ev": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "residence_time_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "site_loading_mol": {
+          "type": "number"
+        },
+        "space_time_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_heat_capacity_j_per_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_m3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "node_type"
+      ],
+      "type": "object"
+    },
+    "SiteDef": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "site_density_mol_m2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "SolverRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "acceleration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KmcAccelerationDef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "family": {
+          "enum": [
+            "meanfield",
+            "lattice_kmc"
+          ],
+          "type": "string"
+        },
+        "kmc_steady_state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KMCSteadyStateOptions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "minLength": 1
+        },
+        "lattice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LatticeNumerics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "meanfield": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeanfieldNumerics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "mode": {
+          "enum": [
+            "steady_state",
+            "transient",
+            "reactor_profile",
+            "polarization",
+            "trajectory",
+            "kmc_steady_state"
+          ],
+          "type": "string"
+        },
+        "reactor_energy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReactorEnergyOptions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "family",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "SpeciesDef": {
+      "additionalProperties": false,
+      "properties": {
+        "charge": {
+          "type": "integer"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "minLength": 1
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "gas",
+            "surface",
+            "site",
+            "electrolyte",
+            "bulk"
+          ],
+          "type": "string"
+        },
+        "site": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "site_occupancy": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "phase"
+      ],
+      "type": "object"
+    },
+    "SpeciesThermo": {
+      "additionalProperties": false,
+      "properties": {
+        "entropy_ev_per_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formation_energy_ev": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "species": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "thermo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermoEvaluator"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "zero_point_energy_ev": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "species"
+      ],
+      "type": "object"
+    },
+    "StoichTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "coefficient": {
+          "type": "number"
+        },
+        "species": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "species"
+      ],
+      "type": "object"
+    },
+    "SweepAxis": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "minLength": 1
+        },
+        "layer": {
+          "type": "string"
+        },
+        "values": {
+          "items": {},
+          "type": "array"
+        }
+      },
+      "required": [
+        "layer",
+        "field",
+        "values"
+      ],
+      "type": "object"
+    },
+    "ThermoEvaluator": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "model": {
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermoSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ThermoSource": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_fallback": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "override_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_kind": {
+          "type": "string"
+        },
+        "species": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "minLength": 1
+        }
+      },
+      "type": "object"
+    },
+    "TransitionStateScaling": {
+      "additionalProperties": false,
+      "properties": {
+        "coefficients": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "energy_basis": {
+          "enum": [
+            "free_energy",
+            "electronic"
+          ]
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "offset_ev": {
+          "type": "number"
+        },
+        "reaction": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "reaction",
+        "coefficients"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://hetkin.dev/schemas/problem-v0.2.schema.json",
+  "$ref": "#/$defs/ProblemDefinition",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HetKin canonical problem v0.2"
+}

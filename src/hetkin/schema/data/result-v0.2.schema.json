@@ -1,0 +1,659 @@
+{
+  "$defs": {
+    "KMCSteadyStateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "converged": {
+          "type": "boolean"
+        },
+        "mean_coverages": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "metadata": {
+          "$ref": "#/$defs/RunMetadata"
+        },
+        "process_tofs": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "production_events": {
+          "type": "integer"
+        },
+        "production_time_s": {
+          "type": "number"
+        },
+        "total_time_s": {
+          "type": "number"
+        },
+        "warmup_events": {
+          "type": "integer"
+        },
+        "warmup_time_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "metadata",
+        "converged",
+        "warmup_events",
+        "warmup_time_s",
+        "production_events",
+        "production_time_s",
+        "total_time_s"
+      ],
+      "type": "object"
+    },
+    "KMCTrajectoryFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "coverages": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "event": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "step": {
+          "type": "integer"
+        },
+        "time_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "step",
+        "time_s"
+      ],
+      "type": "object"
+    },
+    "KMCTrajectoryResult": {
+      "additionalProperties": false,
+      "properties": {
+        "final_event_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/KMCTrajectoryFrame"
+          },
+          "type": "array"
+        },
+        "metadata": {
+          "$ref": "#/$defs/RunMetadata"
+        }
+      },
+      "required": [
+        "metadata",
+        "frames"
+      ],
+      "type": "object"
+    },
+    "PolarizationCurveResult": {
+      "additionalProperties": false,
+      "properties": {
+        "applied_potentials_V": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverages": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "current_densities_A_per_cm2": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "drc": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "faradaic_efficiencies": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interfacial_potentials_V": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "$ref": "#/$defs/RunMetadata"
+        },
+        "pH": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partial_currents_A_per_cm2": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ph_reaction_order": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "potentials_V": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "reaction_orders": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tafel_fit": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_K": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "metadata",
+        "potentials_V",
+        "current_densities_A_per_cm2"
+      ],
+      "type": "object"
+    },
+    "ReactorProfileResult": {
+      "additionalProperties": false,
+      "properties": {
+        "bulk_pressures_bar": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "carberry_numbers": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "coordinate_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "coordinate_values": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "effectiveness_factors": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "gas_mole_fractions": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "gas_temperatures_k": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "$ref": "#/$defs/RunMetadata"
+        },
+        "molar_amounts": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "molar_flows": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "peclet_numbers": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "reactor_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reactor_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "site_loading_mol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "surface_coverages": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "surface_pressures_bar": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "washcoat_radial_pressures_bar": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "washcoat_radius_m": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "metadata",
+        "coordinate_name",
+        "coordinate_values"
+      ],
+      "type": "object"
+    },
+    "RunMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "package_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "problem_name": {
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "const": "0.2",
+          "type": "string"
+        },
+        "solve_mode": {
+          "enum": [
+            "steady_state",
+            "transient",
+            "reactor_profile",
+            "polarization",
+            "trajectory",
+            "kmc_steady_state"
+          ],
+          "type": "string"
+        },
+        "solver_family": {
+          "enum": [
+            "meanfield",
+            "lattice_kmc"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "problem_name",
+        "solver_family",
+        "solve_mode",
+        "schema_version"
+      ],
+      "type": "object"
+    },
+    "SteadyStateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "converged": {
+          "type": "boolean"
+        },
+        "iterations": {
+          "type": "integer"
+        },
+        "metadata": {
+          "$ref": "#/$defs/RunMetadata"
+        },
+        "net_rates": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "product_selectivity": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "residual_norm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "surface_coverages": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "turnover_frequencies": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "metadata",
+        "converged"
+      ],
+      "type": "object"
+    },
+    "TransientResult": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/RunMetadata"
+        },
+        "net_rates": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "surface_coverages": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "times_s": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "metadata",
+        "times_s"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://hetkin.dev/schemas/result-v0.2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/SteadyStateResult"
+    },
+    {
+      "$ref": "#/$defs/TransientResult"
+    },
+    {
+      "$ref": "#/$defs/ReactorProfileResult"
+    },
+    {
+      "$ref": "#/$defs/PolarizationCurveResult"
+    },
+    {
+      "$ref": "#/$defs/KMCSteadyStateResult"
+    },
+    {
+      "$ref": "#/$defs/KMCTrajectoryResult"
+    }
+  ],
+  "title": "HetKin canonical physical output v0.2"
+}

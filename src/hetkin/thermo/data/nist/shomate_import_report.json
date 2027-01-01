@@ -1,0 +1,90 @@
+{
+  "dataset": "NIST Chemistry WebBook SRD 69",
+  "failed_species": [
+    {
+      "display_name": "Ethanol",
+      "error": "public NIST page exposes gas thermochemistry but no Shomate table; entry likely requires a subscription-only TRC surface or is unavailable in public WebBook",
+      "formula": "C2H6O",
+      "species": "C2H5OH"
+    },
+    {
+      "display_name": "Propene",
+      "error": "public NIST page exposes gas thermochemistry but no Shomate table; entry likely requires a subscription-only TRC surface or is unavailable in public WebBook",
+      "formula": "C3H6",
+      "species": "C3H6"
+    },
+    {
+      "display_name": "Ethane",
+      "error": "public NIST page exposes gas thermochemistry but no Shomate table; entry likely requires a subscription-only TRC surface or is unavailable in public WebBook",
+      "formula": "C2H6",
+      "species": "C2H6"
+    },
+    {
+      "display_name": "Propane",
+      "error": "public NIST page exposes gas thermochemistry but no Shomate table; entry likely requires a subscription-only TRC surface or is unavailable in public WebBook",
+      "formula": "C3H8",
+      "species": "C3H8"
+    },
+    {
+      "display_name": "Methyl Alcohol",
+      "error": "public NIST page exposes gas thermochemistry but no Shomate table; entry likely requires a subscription-only TRC surface or is unavailable in public WebBook",
+      "formula": "CH4O",
+      "species": "CH3OH"
+    }
+  ],
+  "generated_at": "2026-04-20T14:43:12.333096+00:00",
+  "generator": "tools/import_nist_shomate.py",
+  "imported_species": [
+    "CO",
+    "CO2",
+    "H2",
+    "H2O",
+    "N2",
+    "NH3",
+    "O2",
+    "CH4",
+    "H2S",
+    "SO2",
+    "NO",
+    "NO2",
+    "C2H4",
+    "HCl",
+    "Cl2",
+    "Ar",
+    "He",
+    "Ne",
+    "Kr",
+    "Xe",
+    "N2O",
+    "SO3"
+  ],
+  "requested_species": [
+    "CO",
+    "CO2",
+    "H2",
+    "H2O",
+    "N2",
+    "NH3",
+    "O2",
+    "CH4",
+    "C2H5OH",
+    "H2S",
+    "SO2",
+    "NO",
+    "NO2",
+    "C3H6",
+    "C2H4",
+    "C2H6",
+    "C3H8",
+    "CH3OH",
+    "HCl",
+    "Cl2",
+    "Ar",
+    "He",
+    "Ne",
+    "Kr",
+    "Xe",
+    "N2O",
+    "SO3"
+  ]
+}
